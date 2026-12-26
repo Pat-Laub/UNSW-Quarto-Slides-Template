@@ -54,8 +54,7 @@ $ink-launcher-icon: 120px !default;
   position: absolute;
   // The layer fills the stage. There is no letterbox to cover any more: the
   // stage is the whole authored page and it is what gets scaled to the window,
-  // so a stroke started anywhere on screen is already over the layer. This is
-  // what OVERSCAN in annotate.js used to compensate for.
+  // so a stroke started anywhere on screen is already over the layer.
   left: 0;
   top: 0;
   width: 100%;
@@ -285,7 +284,7 @@ $ink-launcher-icon: 120px !default;
   user-select: none;
   -webkit-touch-callout: none;
   border-radius: 36px;
-  background: #fff;
+  background: var(--ink-panel-bg, #fff);
   box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
 
   &.active {
@@ -298,7 +297,7 @@ $ink-launcher-icon: 120px !default;
     height: 3px;
     margin: 12px 0;
     border: 0;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--ink-panel-rule, rgba(0, 0, 0, 0.15));
   }
 
   // Along the top or the bottom: the same rail, lying down.
@@ -389,12 +388,12 @@ $ink-launcher-icon: 120px !default;
   border: 0;
   border-radius: 24px;
   background: transparent;
-  color: $mainColor;
+  color: var(--ink-panel-fg, #{$mainColor});
   cursor: pointer;
   -webkit-appearance: none;
 
   &:hover {
-    background: rgba(0, 0, 0, 0.07);
+    background: var(--ink-panel-hover, rgba(0, 0, 0, 0.07));
   }
 
   svg {
@@ -459,8 +458,8 @@ $ink-launcher-icon: 120px !default;
   width: 630px;
   padding: 30px;
   border-radius: 36px;
-  background: #fff;
-  color: $mainColor;
+  background: var(--ink-panel-bg, #fff);
+  color: var(--ink-panel-fg, #{$mainColor});
   box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
   font-size: 42px;
 
@@ -473,7 +472,7 @@ $ink-launcher-icon: 120px !default;
     height: 3px;
     margin: 18px 0;
     border: 0;
-    background: rgba(0, 0, 0, 0.15);
+    background: var(--ink-panel-rule, rgba(0, 0, 0, 0.15));
   }
 }
 
@@ -555,7 +554,7 @@ $ink-launcher-icon: 120px !default;
   gap: 6px;
   padding: 15px;
   border-radius: 36px;
-  background: #fff;
+  background: var(--ink-panel-bg, #fff);
   box-shadow: 0 6px 36px rgba(0, 0, 0, 0.25);
 
   &[hidden] {
@@ -565,7 +564,7 @@ $ink-launcher-icon: 120px !default;
 
 .deck-stage .ink-more-title {
   padding: 0 15px 12px;
-  color: rgba(0, 0, 0, 0.72);
+  color: var(--ink-panel-title, rgba(0, 0, 0, 0.72));
   font-size: 48px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -574,7 +573,7 @@ $ink-launcher-icon: 120px !default;
 
 .deck-stage .ink-version {
   padding: 0 15px;
-  color: rgba(0, 0, 0, 0.5);
+  color: var(--ink-panel-muted, rgba(0, 0, 0, 0.5));
   font-size: 36px;
   text-align: left;
 }
@@ -642,9 +641,10 @@ $ink-launcher-icon: 120px !default;
   height: 60px;
   border-radius: 50%;
   background: currentColor;
+  box-shadow: var(--ink-swatch-ring, none);
 }
 .deck-stage .ink-swatch.active::before {
-  box-shadow: 0 0 0 9px #fff, 0 0 0 15px currentColor;
+  box-shadow: 0 0 0 9px var(--ink-panel-bg, #fff), 0 0 0 15px currentColor;
 }
 
 // The row itself, and the box and colour of a button in it, come from the
@@ -700,8 +700,8 @@ $ink-launcher-icon: 120px !default;
 }
 
 // Print view receives page-specific copies after Reveal has built its stacked
-// `.pdf-page` wrappers. Rules use the slide rectangle; ink keeps the same
-// overscan as the live layers so marks across an edge are retained.
+// `.pdf-page` wrappers. Rules and ink both use the slide rectangle, and marks
+// across its edge are retained by the visible overflow.
 .ink-print {
   overflow: visible;
   pointer-events: none;
