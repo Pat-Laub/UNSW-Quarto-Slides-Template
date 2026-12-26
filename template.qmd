@@ -10,10 +10,9 @@ format:
   #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
   #       <repo> <tag> --squash
   slide-stage-revealjs:
-    # Appended to the extension's own [serif, slide-stage.scss]. custom.scss
-    # supplies the UNSW look through the stage's two theme hooks; annotate.scss
-    # is a theme layer rather than a plugin stylesheet because it needs the
-    # deck's own colours.
+    # Added after the extension's own slide-stage.scss. unsw-theme/unsw-theme.scss
+    # supplies the colours and type; annotate.scss is listed here because it uses
+    # the deck's colours.
     theme:
       - unsw-theme/unsw-theme.scss
       - _extensions/Pat-Laub/annotate/annotate.scss
@@ -26,13 +25,18 @@ format:
     # annotation panel on the right edge.
     controls-layout: bottom-right
     controls-back-arrows: visible
+    # No blackout on V, B or . -- too easy to bump.
+    pause: false
     logo: unsw-theme/unsw-logo.png
     slide-number: c/t
     strip-comments: true
     html-math-method: katex
     # Drawing on slides during a lecture: press D, Esc leaves drawing mode.
-    revealjs-plugins:
+    filters:
       - annotate
+    annotate:
+      # Save the annotated slides through the browser's own print of the deck.
+      pdf: print
 execute:
   echo: true
 ---
