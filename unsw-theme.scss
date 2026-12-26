@@ -14,6 +14,9 @@ $selection-bg: #26351c !default;
 $overlayElementBgColor: 0, 0, 0 !default;
 $overlayElementFgColor: 240, 240, 240 !default;
 $headingColor: #383D3D !default;
+// Quarto 2's names for the same colours.
+$main-color: $mainColor !default;
+$heading-color: $headingColor !default;
 
 // Normal-weight headings like both UNSW courses (Quarto's default is 600).
 $presentation-heading-font-weight: 400 !default;
@@ -72,35 +75,6 @@ $stage-rail-background: $unsw-yellow !default;
 /* Bring code block font size closer to body text (default is .55em) */
 .reveal pre {
   font-size: 0.7em;
-}
-
-/* Make sure the code outputs aren't too big vertically */
-.cell-output {
-  max-height: 1800px !important;
-  overflow-y: auto !important;
-}
-
-// In reveal.js you can have code that folds away to be hidden.
-// This removes the button which lets you hide or reveal the code, so folded
-// code stays hidden and shown code stays shown. (An HTML version of the same
-// document would still have the working button.)
-.code-fold > summary {
-  display: none;
-}
-// The <details> element is a block that still occupies space when closed even
-// though its <summary> is hidden above. Collapse it so it leaves no blank gap.
-details.code-fold:not([open]) {
-  display: none;
-}
-
-// The left bar on blockquotes extends too far above/below the text.
-// The bar spans the blockquote's padding-box, so trim the vertical
-// padding and zero the first/last paragraph's outer margins.
-.reveal blockquote {
-  padding-top: 0.2rem;
-  padding-bottom: 0.2rem;
-  p:first-child { margin-top: 0; }
-  p:last-child { margin-bottom: 0; }
 }
 
 #title-slide .subtitle {

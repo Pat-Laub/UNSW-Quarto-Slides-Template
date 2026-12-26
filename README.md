@@ -1,9 +1,10 @@
 # unsw-theme
 
-The UNSW look for reveal.js lecture slides: the yellow rail, the title-slide
-pentagon, the palette and the type. It is a theme layer over the
-`Pat-Laub/slide-stage` format extension, which draws the page furniture but
-carries no colour of its own — the two hooks it exposes are all this supplies:
+The UNSW look for reveal.js lecture slides and the web pages beside them. On the
+slides that is the yellow rail, the title-slide pentagon, the palette and the
+type. It is a theme layer over the `Pat-Laub/slide-stage` format extension, which
+draws the page furniture but carries no colour of its own — the two hooks it
+exposes are all this supplies:
 
 ```scss
 $stage-artwork-image: url("...");   // the title-slide pentagon
@@ -26,6 +27,18 @@ format:
     theme:
       - unsw-theme/unsw-theme.scss
       - _extensions/Pat-Laub/annotate/annotate.scss
+```
+
+For the course's web pages, `unsw-web.scss` puts the same colours on the
+`Pat-Laub/lecture-webpages` extension, whose dark page is already a quiet blue-grey:
+
+```yaml
+format:
+  html:
+    theme:
+      light: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, unsw-theme/unsw-web.scss]
+      dark: [_extensions/Pat-Laub/lecture-webpages/lecture-webpages.scss, unsw-theme/unsw-web.scss, _extensions/Pat-Laub/lecture-webpages/lecture-webpages-dark.scss]
+    respect-user-color-scheme: true
 ```
 
 It is look only: course content classes (Beamer compatibility, solutions,
