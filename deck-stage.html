@@ -1,8 +1,33 @@
-<div class="deck-viewport-shell">
-<div class="deck-stage" data-deck-stage>
 <script>
-(function () {
-  var stage = document.currentScript.parentElement;
+// Runs once reveal.js has loaded, just before the deck starts. Quarto 2 has no
+// `include-before-body` in a deck, so the stage is put round it from here.
+document.addEventListener('load', function build() {
+  if (!window.Reveal) return;
+  document.removeEventListener('load', build, true);
+  // Quarto 2 does not pass these on from the format.
+  Reveal.configure({ embedded: true, minScale: 1, maxScale: 1 });
+
+  var deck = document.querySelector('.reveal');
+  var shell = document.createElement('div');
+  shell.className = 'deck-viewport-shell';
+  shell.innerHTML = '<div class="deck-stage" data-deck-stage></div>';
+  var stage = shell.firstElementChild;
+  deck.before(shell);
+  // Quarto 1's classes for a slide, which the stylesheets select on, and for a
+  // section's title slide, which reveal.js centres. Quarto 2 leaves that slide's
+  // classes and data attributes on the heading, and its id on the section.
+  deck.querySelectorAll('.slides section:not(:has(> section))').forEach(function (slide) {
+    var title = slide.querySelector(':scope > h1');
+    slide.classList.add('slide');
+    if (title) {
+      slide.classList.add('center', ...title.classList);
+      Object.assign(slide.dataset, title.dataset);
+      if (!slide.id) {
+        slide.id = slide.parentNode.id;
+        slide.parentNode.removeAttribute('id');
+      }
+    }
+  });
 
   // The title artwork belongs to the first slide only. Reveal is not up yet, so
   // decide from the URL hash: no hash (or the root one) means we are opening on
@@ -35,8 +60,13 @@
     };
   }
 
-  function fitForViewport(width, height) {
-    var rotate = width < height && width <= PHONE_MAX;
+  function isTouchDevice() {
+    return !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+  }
+
+  function fitForViewport(width, height, touch) {
+    if (touch === undefined) touch = isTouchDevice();
+    var rotate = touch && width < height && width <= PHONE_MAX;
     var fitW = rotate ? DECK_H : DECK_W;
     var fitH = rotate ? DECK_W : DECK_H;
     return {
@@ -88,10 +118,11 @@
   }
 
   function syncStageState() {
-    if (!window.Reveal || !Reveal.getCurrentSlide) return;
     var slide = Reveal.getCurrentSlide();
     stage.classList.toggle('deck-stage-title', !!slide && slide.id === 'title-slide');
-    stage.classList.toggle('deck-stage-overview', !!Reveal.isOverview && Reveal.isOverview());
+    stage.classList.toggle('deck-stage-overview', Reveal.isOverview());
+    stage.classList.toggle('deck-stage-own-footer', !!slide &&
+      (!!slide.querySelector('.footer') || slide.dataset.footer === 'false'));
   }
 
   function fullscreenStage() {
@@ -103,7 +134,6 @@
     // Fullscreen the viewport shell, never the fixed-size stage or Reveal's
     // inset viewport. The shell remains screen-sized and layoutStage() keeps
     // the complete 16:9 page centred inside it at exactly the same geometry.
-    var shell = stage.parentElement;
     var request = shell.requestFullscreen || shell.webkitRequestFullscreen ||
       shell.mozRequestFullScreen || shell.msRequestFullscreen;
     if (request) request.call(shell);
@@ -148,6 +178,7 @@
   launchers.appendChild(grid);
   stage.appendChild(launchers);
   stage.deckLaunchers = launchers;
+  stage.appendChild(deck);
 
   // `stage-chrome: auto-hide`: the arrows and this row stay out of sight until
   // the mouse moves, and go again once it rests anywhere but on them. Keys never
@@ -179,15 +210,10 @@
     fullscreenStage();
   }, true);
 
-  function attachReveal() {
-    if (!window.Reveal || !Reveal.on) return false;
-    Reveal.on('ready', function () { syncStageState(); layoutStage(); });
-    Reveal.on('slidechanged', syncStageState);
-    Reveal.on('overviewshown', syncStageState);
-    Reveal.on('overviewhidden', syncStageState);
-    syncStageState();
-    return true;
-  }
+  Reveal.on('ready', function () { syncStageState(); layoutStage(); });
+  Reveal.on('slidechanged', syncStageState);
+  Reveal.on('overviewshown', syncStageState);
+  Reveal.on('overviewhidden', syncStageState);
 
   window.addEventListener('resize', layoutStage);
   window.addEventListener('orientationchange', layoutStage);
@@ -195,10 +221,5 @@
   document.addEventListener('webkitfullscreenchange', layoutStage);
   if (window.visualViewport) window.visualViewport.addEventListener('resize', layoutStage);
   layoutStage();
-
-  if (!attachReveal()) {
-    var timer = setInterval(function () { if (attachReveal()) clearInterval(timer); }, 25);
-    setTimeout(function () { clearInterval(timer); }, 10000);
-  }
-})();
+}, true);
 </script>

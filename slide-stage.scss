@@ -46,7 +46,7 @@ $progress-height: 9px !default;
 /*-- scss:rules --*/
 
 html,
-body.quarto-light {
+body {
   width: 100%;
   height: 100%;
   margin: 0;
@@ -65,7 +65,7 @@ body.quarto-light {
 }
 
 .deck-stage {
-  // The single source of truth for the authored page size. deck-stage-open.html
+  // The single source of truth for the authored page size. deck-stage.html
   // reads these back, so the CSS box and the fit transform cannot drift apart
   // when a consumer overrides $deck-width / $deck-height.
   --deck-width: #{$deck-width};
@@ -150,6 +150,7 @@ html:not(.print-pdf) .reveal:not(.overview):not(.reveal-scroll) .slides section:
   // A little under body copy. Left at the 16px browser default it is a speck
   // once the authored canvas is scaled down to fit.
   font-size: 48px !important;
+  background: none;
 }
 
 // Stage-relative absolute coordinates for the chrome, undoing the reveal
@@ -304,7 +305,7 @@ $ov-card-top: -$content-top;
 // Reveal's print view repeats only the inner application. The PDF compositor
 // wraps every `.pdf-page` in this same outer page geometry.
 html.reveal-print {
-  body.quarto-light {
+  body {
     overflow: visible;
     background: $body-bg;
   }
@@ -453,28 +454,61 @@ html.reveal-print {
   font-size: 54px;
 }
 
-// Quarto's live footer clone is viewport-fixed, which would otherwise span the
-// whole overview. In overview, hide that clone and reveal each slide's own
-// source footer inside its 16:9 preview cell instead.
+// A slide's own footer shows in place, live and on its overview card, counting
+// `bottom` from the content frame's edge. Quarto 1 also copies it to `.reveal`;
+// Quarto 2 does not, so that copy never shows. In print, print-view.html puts
+// one on each page.
+html:not(.reveal-print) .reveal .slides section:not(.stack) > .footer {
+  display: block;
+  position: absolute;
+  bottom: #{54px - $content-bottom};
+  width: 100%;
+}
+.reveal > .footer:not(.footer-default),
+.deck-stage-own-footer .footer-default,
 .reveal.overview > .footer {
   display: none !important;
 }
 
-// The same swap for a plain footer, which is centred on the card rather than
-// ranged left under a rule. A card is scaled by $ov-scale as a whole, so
-// these are the live rule's own page coordinates undoing the frame's insets,
-// not card coordinates: scaled values here would be scaled a second time and
-// land the text left of centre.
-.reveal.overview .slides section:not(.stack) > .footer {
-  display: block !important;
-  position: absolute;
-  left: -#{$content-left};
-  // `bottom` is measured from the frame's lower edge, which sits the page's
-  // bottom inset above the page's own.
-  bottom: #{54px - $content-bottom};
-  width: #{$deck-width};
-  text-align: center;
-  font-size: 54px;
+// Quarto 1's list spacing, which Quarto 2 leaves out.
+.reveal .slide {
+  ul, ol { margin-bottom: 0.5em; }
+  li {
+    margin: 0.4em 0 0.2em;
+    > :first-child { margin-block-start: 0; }
+    > :last-child { margin-block-end: 0; }
+  }
+}
+
+// A reference list, which Quarto 2 leaves without a style.
+.reveal .slides {
+  .csl-bib-body { margin-left: 0; }
+  .csl-entry { font-size: calc(0.85 * var(--r-main-font-size)); margin-left: 2em; text-indent: -2em; }
+}
+
+// Columns side by side with nothing between them. Quarto 1 makes them inline
+// blocks, and Quarto 2 puts a gap between them that changes with the window.
+.reveal .slides section.slide .columns {
+  display: flex;
+  gap: 0;
+  margin: 0;
+}
+.reveal .slides .column {
+  flex: initial;
+  width: 50%;
+  min-width: 0;
+  overflow: visible;
+}
+
+// Figures, centred. Quarto 2 leaves `fig-align` on the image, and Quarto 1
+// leaves an empty line underneath.
+.reveal .slides {
+  img.r-stretch {
+    display: block;
+    margin-inline: auto;
+  }
+  p:has(> img[data-fig-align="center"]) { text-align: center; }
+  div.quarto-figure { margin: var(--r-block-margin) 0; }
 }
 
 // Keep unordered-list bullets inside the same transformed box as their text.
@@ -501,6 +535,9 @@ html.reveal-print {
 }
 .reveal .slide ul ul ul > li::before {
   content: "\25E6";
+}
+.reveal .slide ul.panel-tabset-tabby > li::before {
+  content: none;
 }
 
 /* Reveal makes lists inline-block, so display equations inside list items are
@@ -634,7 +671,7 @@ html.reveal-print {
 // are fifty 4K surfaces; these are ~520px JPEGs shown at the size they are.
 //
 // Inside the shell rather than the body so it survives fullscreen, which
-// deck-stage-open.html requests on the shell.
+// deck-stage.html requests on the shell.
 $thumb-width: clamp(140px, 17vw, 260px);
 
 .deck-thumbs {
@@ -748,7 +785,7 @@ $thumb-width: clamp(140px, 17vw, 260px);
   padding: 0.4em 0.7em;
 }
 
-// `stage-chrome: auto-hide` (see deck-stage-open.html).
+// `stage-chrome: auto-hide` (see deck-stage.html).
 .stage-chrome-auto-hide {
   .deck-stage > .deck-launchers,
   .reveal .controls {
@@ -780,4 +817,26 @@ $thumb-width: clamp(140px, 17vw, 260px);
 
 .reveal .slide-background-content iframe {
   pointer-events: auto;
+}
+
+// Long output scrolls rather than running off the slide.
+.cell-output {
+  max-height: 1800px !important;
+  overflow-y: auto !important;
+}
+
+// Folding code is for the web page. On a slide, folded code is left out and the
+// rest is shown, with no button for either.
+.code-fold > summary,
+details.code-fold:not([open]) {
+  display: none;
+}
+
+// The bar beside a quotation spans its padding, so it ran past the words.
+.reveal blockquote {
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+
+  p:first-child { margin-top: 0; }
+  p:last-child { margin-bottom: 0; }
 }

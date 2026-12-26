@@ -49,11 +49,10 @@
       // (the same reason decktape's live-view capture never lost content:
       // Reveal's transform:scale() was in the ancestor chain). Without it,
       // print fragmentation pushes any monolithic child that doesn't fit
-      // the remaining page space (an <img>, or a line of inline-block
-      // ::: columns) wholly onto the next page, where pdfMaxPagesPerSlide=1
-      // clips it to nothing. Each .pdf-page exactly fits one printed page,
-      // so as one monolithic unit its overflow is simply clipped in place —
-      // matching the live view.
+      // the remaining page space (an <img>, say) wholly onto the next page,
+      // where pdfMaxPagesPerSlide=1 clips it to nothing. Each .pdf-page
+      // exactly fits one printed page, so as one monolithic unit its overflow
+      // is simply clipped in place — matching the live view.
       page.style.transform = 'scale(1)';
       // Reveal may have positioned the slide before our final @page rule.
       // Align it to the authored canvas rather than retaining a stale margin.
@@ -63,9 +62,9 @@
         // Reveal offsets the section 35px down and stretches it to the page
         // height, so its box crosses the printed page's bottom edge — which
         // makes CSS fragmentation run inside it, pushing any monolithic
-        // child (<img>, inline-block ::: columns) that straddles the edge
-        // wholly onto the next page, where pdfMaxPagesPerSlide=1 clips it
-        // to nothing. Start the box at 0 instead and move it down with a
+        // child (an <img>, say) that straddles the edge wholly onto the next
+        // page, where pdfMaxPagesPerSlide=1 clips it to nothing. Start the
+        // box at 0 instead and move it down with a
         // transform: same visual position, but the box no longer crosses
         // the page edge (and a transformed box is itself monolithic), so
         // overflow is simply clipped in place like the live view.
@@ -145,12 +144,9 @@
       if (!e.uncounted) past++;
     });
   }
-  // Quarto's per-slide footers are missing from Reveal's print view: in live
-  // mode the support plugin clones the current slide's .footer up to the
-  // viewport on each slide change, but skips that when printing. Copy each
-  // slide's own footer, or the deck's default one (honouring
-  // data-footer="false"), into its page; the stylesheet places it there as it
-  // does on the live stage.
+  // Reveal's print view leaves footers out. Copy each slide's own footer, or
+  // the deck's default one (honouring data-footer="false"), into its page; the
+  // stylesheet places it there as it does on the live stage.
   function placeFooters() {
     var defaultFooter = document.querySelector('.footer-default');
     document.querySelectorAll('.pdf-page').forEach(function (page) {
