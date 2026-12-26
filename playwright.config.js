@@ -1,4 +1,5 @@
 const { defineConfig, devices } = require('@playwright/test');
+const { spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
@@ -8,6 +9,12 @@ const path = require('path');
 const firefoxHome = path.join(os.tmpdir(), 'playwright-firefox-home');
 fs.mkdirSync(firefoxHome, { recursive: true });
 const firefoxEnv = { ...process.env, CFFIXED_USER_HOME: firefoxHome };
+
+// While the display sleeps, macOS keeps every window buffer WebKit draws, until
+// it runs out and the window server crashes. Keep the display on until we exit.
+if (process.platform === 'darwin') {
+  spawn('caffeinate', ['-du', '-w', String(process.pid)], { stdio: 'ignore' }).unref();
+}
 
 module.exports = defineConfig({
   testDir: './tests',
