@@ -33,8 +33,8 @@ test('it is drawn on the shared stage, in authored units', async ({ page }) => {
     };
   });
   expect(layout, 'there is no deck stage').not.toBeNull();
-  expect(layout.stage).toEqual([3744, 2106]);
-  expect(layout.content).toEqual([3072, 1845]);
+  expect(layout.stage).toEqual([1248, 702]);
+  expect(layout.content).toEqual([1024, 615]);
   // The stage must never scale itself with CSS zoom -- see lecture-slides.
   expect(layout.zoom).toBe('1');
 });
