@@ -41,7 +41,7 @@ If you don't need Python, just delete those cells from `template.qmd`.
 
 ## What this template is made of
 
-- `_extensions/Pat-Laub/slide-stage`: the fixed 16:9 slide, scaled as a whole so
+- `_extensions/Pat-Laub/lecture-slides`: the fixed 16:9 slide, scaled as a whole so
   that a deck looks the same on a laptop, a projector and an iPad, and fixes to
   reveal.js
 - `_extensions/Pat-Laub/annotate`: the drawing tools

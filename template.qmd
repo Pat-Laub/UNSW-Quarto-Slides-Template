@@ -9,8 +9,8 @@ format:
   # template` installs them into a new project for you; to refresh them here:
   #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
   #       <repo> <tag> --squash
-  slide-stage-revealjs:
-    # Added after the extension's own slide-stage.scss. unsw-theme/unsw-theme.scss
+  lecture-slides-revealjs:
+    # Added after the extension's own lecture-slides.scss. unsw-theme/unsw-theme.scss
     # supplies the colours and type; annotate.scss is listed here because it uses
     # the deck's colours.
     theme:
