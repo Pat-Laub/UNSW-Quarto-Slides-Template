@@ -32,10 +32,6 @@
 }
 
 /* other quarto variables */
-:root {
-  --quarto-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-}
-
 /* syntax highlight based on Pandoc's rules */
 pre > code.sourceCode > span {
   color: #003B4F;
@@ -233,4 +229,4 @@ code span.wa {
   content: "</";
 }
 
-/*# sourceMappingURL=990e7acba6a9cc907340f419938edebd.css.map */
+/*# sourceMappingURL=87fafd882270fb324c048a5ba4eb9702.css.map */
