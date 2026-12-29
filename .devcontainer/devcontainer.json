@@ -2,7 +2,7 @@
 	"name": "UNSW Quarto slides template",
 	"build": { "dockerfile": "Dockerfile" },
 	"features": {
-		"ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": { "version": "1.10.18" },
+		"ghcr.io/rocker-org/devcontainer-features/quarto-cli:1": { "version": "1.11.10" },
 		"ghcr.io/devcontainers/features/node:1": {},
 		"ghcr.io/anthropics/devcontainer-features/claude-code:1": {}
 	},
