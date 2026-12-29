@@ -35,7 +35,7 @@ format:
     strip-comments: true
     html-math-method:
       method: katex
-      url: "https://cdn.jsdelivr.net/npm/katex@0.18.7/dist/"
+      url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
     # Drawing on slides during a lecture: press D, Esc leaves drawing mode.
     filters:
       - annotate
