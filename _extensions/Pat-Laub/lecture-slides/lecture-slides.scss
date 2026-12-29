@@ -96,6 +96,20 @@ body { font-size: 16px; }
   color: $mainColor;
 }
 
+.deck-overlay {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: #{$deck-width};
+  height: #{$deck-height};
+  transform-origin: 0 0;
+  pointer-events: none;
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
 // Title artwork and the permanent rail belong to the outer page, not to
 // Reveal's smaller content viewport.
 .deck-stage::before,
@@ -333,6 +347,7 @@ html.reveal-print {
     display: contents;
   }
 
+  .deck-overlay,
   .deck-stage::before,
   .deck-stage::after {
     display: none;
@@ -797,6 +812,13 @@ $thumb-width: clamp(140px, 17vw, 260px);
 // Quarto pads code blocks 6px 9px, sized for reveal's 960x700 slide.
 .reveal pre.sourceCode code {
   padding: 0.4em 0.7em;
+}
+
+// Quarto sizes the copy icon in rem.
+.reveal .code-copy-outer-scaffold:hover > .code-copy-button > .bi::before {
+  width: 16px;
+  height: 16px;
+  background-size: 16px;
 }
 
 // `stage-chrome: auto-hide` (see deck-stage.html).
