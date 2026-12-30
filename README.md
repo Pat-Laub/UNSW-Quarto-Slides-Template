@@ -30,7 +30,7 @@ format:
 ```
 
 For dark slides, list `unsw-theme/unsw-theme-dark.scss` straight after
-`unsw-theme.scss`, and add `highlight-style: github-dark`.
+`unsw-theme.scss`.
 
 For the course's web pages, `unsw-web.scss` puts the same colours on the
 `Pat-Laub/lecture-webpages` extension, and `unsw-web-dark.scss` does the same for its dark

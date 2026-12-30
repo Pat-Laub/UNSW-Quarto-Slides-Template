@@ -1,66 +1,144 @@
 /*-- scss:defaults --*/
 
-// unsw-theme.scss after dark. List this file after it, so that these colours win.
+// unsw-theme.scss after dark, in the same charcoal as unsw-web-dark.scss. List
+// this file straight after unsw-theme.scss, so that these colours win.
 
-$body-bg: #14181b;
-$body-color: #e6e6e1;
-$link-color: #ff8a63;
-$mainColor: #e6e6e1;
-$headingColor: #f2f2ec;
+$body-bg: #2c3030;
+$body-color: #e4e2d9;
+$mainColor: $body-color;
+$headingColor: #f4f2ea;
+$link-color: #f09a84;
+$link-color-hover: #f7b8a8;
+$selection-bg: #5f6969;
+$selection-color: #ffffff;
+$border-color: #545b5b;
+$text-muted: #b6b4aa;
+$unsw-yellow: #f2d21f;
+$surface: #363b3b;
 
-// The rail keeps a recognisable UNSW yellow: it is thin and carries no text.
-$unsw-yellow: #c9ac00;
+$code-color: #f0b8a8;
+$code-bg: $surface;
+$code-block-bg: $surface;
+$code-block-color: $body-color;
+$code-block-border-color: $border-color;
+$input-panel-bg: $surface;
 
-// The pentagon does carry the title, and the title text is light on this deck,
-// so the artwork is a deep gold instead -- same shape, low enough luminance
-// that the same light ink reads over it and over the page behind it.
-$unsw-polygon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='%23473c00'/%3E%3C/svg%3E";
+$callout-color-note: #7aa2c7;
+$callout-color-tip: #6fb894;
+$callout-color-warning: #d9a441;
+$callout-color-caution: #d98e54;
+$callout-color-important: #d97070;
 
-$stage-overview-bg: #22272b;
+$mermaid-bg-color: $body-bg;
+$mermaid-edge-color: $text-muted;
+$mermaid-node-bg-color: $surface;
+$mermaid-node-fg-color: $body-color;
+$mermaid-label-bg-color: $surface;
+$mermaid-label-fg-color: $body-color;
+$mermaid-fg-color: $body-color;
+$mermaid-fg-color--lighter: $text-muted;
+$mermaid-fg-color--lightest: $text-muted;
+
+// The pentagon as an outline: light words cannot be read on solid yellow.
+$stage-artwork-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='none' stroke='%23f2d21f' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E");
+// A yellow edge, and a yellow square under the logo, whose words are black.
+$stage-rail-background:
+  linear-gradient($unsw-yellow, $unsw-yellow) 0 100% / 100% 84px no-repeat,
+  linear-gradient(90deg, $unsw-yellow 4px, $surface 4px);
+$stage-overview-bg: #1f2222;
+
+$ink-accent: #4f82cc;
 
 /*-- scss:rules --*/
 
-// Reveal ships a light `body.quarto-light` background behind the stage; paint
-// the whole page so the letterboxing around the 16:9 stage is dark too.
-html, body, body.quarto-light { background: #0b0e10; }
+.reveal {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-// The logo still sits on the yellow rail, so it is left exactly as it is.
+// The pentagon's outline stops short of any words that cross it.
+#title-slide > :not(svg) {
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 12px;
+  background: $body-bg;
+}
+
+.reveal .slide-number,
+.reveal .slide-number a {
+  color: $text-muted;
+}
+
+.reveal blockquote {
+  color: $text-muted;
+  border-left-color: $unsw-yellow;
+}
+
+.reveal kbd {
+  background-color: #474e4e;
+  border-color: #5f6868;
+}
+
+.reveal code span.co { color: #a3aaa2; }
+
+.reveal div.callout { background: $surface; }
+
+@each $type, $color in
+  (note, $callout-color-note),
+  (tip, $callout-color-tip),
+  (warning, $callout-color-warning),
+  (caution, $callout-color-caution),
+  (important, $callout-color-important) {
+  .reveal div.callout.callout-#{$type}.callout-style-default .callout-title {
+    background-color: mix($color, $surface, 18%);
+    color: mix(#ffffff, $color, 40%);
+  }
+}
+
+// Figures are drawn for white paper, which is off-white here.
+.reveal .slides img:not(.absolute),
+.reveal .slides .cell-output-display svg:not(.mermaid-js) {
+  background: #ffffff;
+  border-radius: 4px;
+
+  html:not(.reveal-print) & { filter: brightness(0.92) sepia(0.14); }
+}
+
+// Mermaid's own grey behind the words on an arrow.
+.labelBkg,
+.edgeLabel p {
+  background: none !important;
+}
+
+// Colours written into a formula or a sentence, as shades that can be read here.
+@each $name, $shade in (red, #ff7b72), (blue, #8ab4ff), (green, #5fc96b), (magenta, #ff7bff) {
+  .reveal .slides [style*="color: #{$name}"],
+  .reveal .slides [style*="color:#{$name}"] {
+    color: $shade !important;
+  }
+}
 
 // The annotate extension's drawing panel.
 :root {
-  --ink-panel-bg: #2c2c2e;
-  --ink-panel-fg: #f2f2f2;
-  --ink-panel-title: rgba(255, 255, 255, 0.8);
-  --ink-panel-muted: rgba(255, 255, 255, 0.5);
-  --ink-panel-rule: rgba(255, 255, 255, 0.15);
+  --ink-panel-bg: #{$surface};
+  --ink-panel-fg: #{$body-color};
+  --ink-panel-title: #{$text-muted};
+  --ink-panel-muted: #{$text-muted};
+  --ink-panel-rule: #{$border-color};
   --ink-panel-hover: rgba(255, 255, 255, 0.1);
   --ink-swatch-ring: 0 0 0 3px rgba(255, 255, 255, 0.25);
 }
+.deck-viewport-shell .ink-btn.active { --ink-ring: #{$body-color} !important; }
 
 // Ink is stored in its light colours; inverting it only changes how it looks.
-.ink-layer, .ink-overview-layer, .ink-print {
-  &:not([class*="highlighter"]) { filter: invert(1) hue-rotate(180deg); }
+.ink-layer:not(.ink-highlighter),
+.ink-print:not(.ink-highlighter),
+.ink-overview-layer:not(.ink-overview-highlighter),
+.ink-guide,
+.deck-viewport-shell .ink-swatch:not([title="Yellow"])::before {
+  filter: invert(1) hue-rotate(180deg);
 }
 html .deck-stage .ink-layer.ink-highlighter,
-html .deck-stage .ink-print.ink-highlighter { mix-blend-mode: screen; }
-
-// Code blocks and inline code.
-.reveal pre, .reveal pre code, .reveal code {
-  background-color: #1d2225;
-  color: #e6e6e1;
+html .deck-stage .ink-print.ink-highlighter {
+  mix-blend-mode: screen;
 }
-.reveal pre { border-color: rgba(255, 255, 255, 0.12); }
-
-// Plot/figure outputs are usually white-background PNGs from matplotlib; a
-// gentle plate keeps them from glaring while staying honest about the colours.
-.reveal .cell-output-display img { background: #ffffff; border-radius: 4px; }
-
-.reveal blockquote {
-  background: rgba(255, 255, 255, 0.05);
-  border-left-color: #c9ac00;
-}
-
-.reveal table th, .reveal table td { border-bottom-color: rgba(230, 230, 225, 0.3); }
-
-// Progress bar / controls pick up $link-color already; the slide number does not.
-.reveal .slide-number { color: #e6e6e1; background: transparent; }
