@@ -5,10 +5,8 @@ author: Dr Patrick Laub
 date: today
 format:
   # The fixed 16:9 stage, the reveal.js fixes and the drawing tools all come
-  # from extensions vendored as git subtrees in _extensions/. `quarto use
-  # template` installs them into a new project for you; to refresh them here:
-  #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
-  #       <repo> <tag> --squash
+  # from the extensions in _extensions/. Update one with:
+  #   quarto update extension Pat-Laub/<name>
   lecture-slides-revealjs:
     # Added after the extension's own lecture-slides.scss. unsw-theme/unsw-theme.scss
     # supplies the colours and type; annotate.scss is listed here because it uses
@@ -35,8 +33,8 @@ format:
     strip-comments: true
     html-math-method:
       method: katex
-      url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
-    # Drawing on slides during a lecture: press D, Esc leaves drawing mode.
+      url: "unsw-theme/katex/"
+    # Drawing on slides during a lecture: press D to open or close the tools.
     filters:
       - annotate
     annotate:
