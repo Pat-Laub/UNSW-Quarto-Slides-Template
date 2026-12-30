@@ -7,7 +7,7 @@ format:
 ---
 
 This is a template for using [Quarto](http://quarto.org) to create [reveal.js](http://revealjs.com) HTML slides according to a UNSW theme.
-Here are the generated slides in [HTML format](template.html) and in [PDF format](template.pdf).
+Here are the generated slides in [HTML format](template.html), in [PDF format](template.pdf) and in [dark colours](template-dark.html).
 
 To start a new set of slides, install Quarto and run
 

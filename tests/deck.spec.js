@@ -1,16 +1,15 @@
+const fs = require('fs');
 const { test, expect } = require('@playwright/test');
 
 // This repo is the payload for `quarto use template`, so what matters is that
 // the starting deck it hands someone actually works: it draws on the shared
 // stage, the drawing tools are there, and nothing 404s.
 
-const DECK = '/template.html';
-
-async function openDeck(page) {
+async function openDeck(page, deck = '/template.html') {
   const failures = [];
   page.on('response', r => { if (r.status() >= 400) failures.push(`${r.status()} ${r.url()}`); });
   page.on('pageerror', e => failures.push(`pageerror: ${e.message}`));
-  await page.goto(DECK);
+  await page.goto(deck);
   await page.waitForFunction(() => window.Reveal && Reveal.isReady());
   return failures;
 }
@@ -82,4 +81,19 @@ test('the deck does not grow pages', async ({ page }) => {
   await page.keyboard.press('ArrowRight');
   await page.waitForTimeout(400);
   expect(await count(), 'the deck grew a page it was not asked for').toBe(before);
+});
+
+test('the dark deck loads cleanly, in dark colours', async ({ page }) => {
+  const failures = await openDeck(page, '/template-dark.html');
+  await page.waitForLoadState('networkidle');
+  expect(failures, failures.join('\n')).toEqual([]);
+  await expect(page.locator('[data-deck-stage]')).toHaveCSS('background-color', 'rgb(20, 24, 27)');
+});
+
+test('the dark deck differs from the light one only in its title and theme', () => {
+  const light = fs.readFileSync('template.qmd', 'utf8')
+    .replace('title: UNSW Slides Template\n', 'title: UNSW Slides Template (Dark)\n')
+    .replace('unsw-theme.scss\n      -', 'unsw-theme.scss\n      - unsw-theme/unsw-theme-dark.scss\n      -')
+    .replace('    # Drawing on slides', '    highlight-style: github-dark\n    # Drawing on slides');
+  expect(fs.readFileSync('template-dark.qmd', 'utf8')).toBe(light);
 });

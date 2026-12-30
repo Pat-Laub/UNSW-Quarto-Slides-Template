@@ -2,7 +2,7 @@
   "name": "unsw-quarto-slides-template-tests",
   "private": true,
   "scripts": {
-    "render": "QUARTO_PYTHON=$PWD/.venv/bin/python quarto render template.qmd",
+    "render": "QUARTO_PYTHON=$PWD/.venv/bin/python quarto render template.qmd && QUARTO_PYTHON=$PWD/.venv/bin/python quarto render template-dark.qmd",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui"

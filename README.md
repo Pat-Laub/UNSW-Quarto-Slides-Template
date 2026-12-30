@@ -18,6 +18,11 @@ in an empty directory.
 This downloads just the files you need to start a new set of slides: `template.qmd` (renamed after your folder), the `unsw-theme` folder and the extensions.
 Then render the slides with `quarto render`, or use the Render button in RStudio or VS Code (with the Quarto extension).
 
+## Dark slides
+
+[template-dark.html](https://pat-laub.github.io/UNSW-Quarto-Slides-Template/template-dark.html) is the same deck in dark colours.
+For your own, add two lines to the front matter: `- unsw-theme/unsw-theme-dark.scss` straight after `unsw-theme.scss`, and `highlight-style: github-dark` beside `theme`.
+
 ## PDF slides
 
 Open `template.html` in Chrome and press <kbd>⌘P</kbd>/<kbd>Ctrl+P</kbd>, then choose "Save as PDF".

@@ -6,11 +6,14 @@
 # `_extensions` when copying a template's files and installs the extensions
 # properly instead, so a new deck gets them without this repo's git plumbing.
 #
-# These are rendered copies of the template, committed only so that
+# These are the dark version and rendered copies of the template, committed only so that
 # GitHub Pages can serve them.
 template.html
 template.pdf
 template_files/**
+template-dark.qmd
+template-dark.html
+template-dark_files/**
 index.qmd
 index.html
 index_files/**

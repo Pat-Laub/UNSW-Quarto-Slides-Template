@@ -1,0 +1,158 @@
+---
+title: UNSW Slides Template (Dark)
+subtitle: Made using Quarto and reveal.js
+author: Dr Patrick Laub
+date: today
+format:
+  # The fixed 16:9 stage, the reveal.js fixes and the drawing tools all come
+  # from extensions vendored as git subtrees in _extensions/. `quarto use
+  # template` installs them into a new project for you; to refresh them here:
+  #   git subtree pull --prefix=_extensions/Pat-Laub/<name> \
+  #       <repo> <tag> --squash
+  lecture-slides-revealjs:
+    # Added after the extension's own lecture-slides.scss. unsw-theme/unsw-theme.scss
+    # supplies the colours and type; annotate.scss is listed here because it uses
+    # the deck's colours.
+    theme:
+      - unsw-theme/pagella/fonts.scss
+      - unsw-theme/unsw-theme.scss
+      - unsw-theme/unsw-theme-dark.scss
+      - _extensions/Pat-Laub/annotate/annotate.scss
+    css: unsw-theme/pagella/katex-pagella.css
+    include-in-header: unsw-theme/pagella/pagella-metrics.html
+    controls: true
+    # Arrows and corner buttons show only while the mouse moves.
+    stage-chrome: auto-hide
+    progress-pop: true
+    controls-tutorial: true
+    # Keep both slide arrows together in the bottom-right corner, clear of the
+    # annotation panel on the right edge.
+    controls-layout: bottom-right
+    controls-back-arrows: visible
+    # No blackout on V, B or . -- too easy to bump.
+    pause: false
+    logo: unsw-theme/unsw-logo.png
+    slide-number: c/t
+    strip-comments: true
+    html-math-method:
+      method: katex
+      url: "https://cdn.jsdelivr.net/npm/katex@0.19.5/dist/"
+    highlight-style: github-dark
+    # Drawing on slides during a lecture: press D, Esc leaves drawing mode.
+    filters:
+      - annotate
+    annotate:
+      # Save the annotated slides through the browser's own print of the deck.
+      pdf: print
+execute:
+  echo: true
+---
+
+## Quarto
+
+[Quarto](https://quarto.org) is a successor to the popular RMarkdown project.
+They are both built by the [RStudio/Posit](https://www.rstudio.com) team, and RStudio is a tool to use to write Quarto documents.
+Quarto is less attached to the R language than RMarkdown.
+
+Documents in the Quarto format are written in markdown.
+So the normal features, like _italics_, __bold__, ~~strikethrough~~ and so on are easy to add.
+
+Like RMarkdown, Quarto can output a variety of different kinds of documents.
+It can create reports, or PowerPoint slides, or HTML websites.
+For these slides, Quarto is generating a HTML set of slides built on [reveal.js](http://revealjs.com).
+
+## The reveal.js grid
+
+There are a lot of great features of reveal.js slides.
+One relatively minor feature, is the ability to create 2-dimensional grid of slides.
+
+I use each column to represent a new topic, and start each column with a visually distinct slide (which is usually quite empty) to announce the new topic.
+
+::: {.callout-note}
+To move through the slides in order, press the spacebar.
+To see the overall structure of the talk, press O.
+:::
+
+# Quarto basics
+
+## Columns
+
+::: columns
+::: column
+
+It is easy to split the slide into columns.
+
+Quarto has a built-in system for footnotes and reference lists.
+I normally place the source of any quotes or figures in the footer of the slide they appear.
+:::
+::: column
+
+![The radian and its relation to the circle](https://upload.wikimedia.org/wikipedia/commons/4/4e/Circle_radians.gif)
+
+:::
+:::
+
+::: footer
+Source: [Wikipedia](https://en.wikipedia.org/wiki/Radian#mediaviewer/File:Circle_radians.gif)
+:::
+
+## Unequal-sized columns
+
+::: columns
+::: {.column width="60%"}
+
+If my picture is too tall, I normally just increase the width of the other column rather than adjust the size of the image directly.
+This column is 60% wide.
+
+__Fermat's last theorem:__
+
+$$
+x^n + y^n = z^n
+$$
+
+for $x,y,z \in \mathbf{N}$ is not possible for $n > 2$.
+
+:::
+::: {.column width="40%"}
+
+![A male northern Cardinal](https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Male_northern_cardinal_in_Central_Park_%2852612%29.jpg/960px-Male_northern_cardinal_in_Central_Park_%2852612%29.jpg)
+
+:::
+:::
+
+::: footer
+Source: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Male_northern_cardinal_in_Central_Park_(52612).jpg)
+:::
+
+# Code and outputs
+
+## Code
+
+::: columns
+
+::: {.column width="45%"}
+
+It is quite easy to show code and their results.
+E.g. here is some Python code:
+
+```{python}
+[x**2 for x in range(5)]
+```
+
+Also you can hide the code and just show the generated output/figure.
+
+:::
+::: {.column width="55%"}
+
+```{python}
+#| echo: false
+#| fig-align: center
+import matplotlib.pyplot as plt
+import seaborn as sns
+penguins = sns.load_dataset("penguins")
+sns.jointplot(data=penguins, x="flipper_length_mm", y="bill_length_mm", hue="species");
+```
+
+:::
+:::
+
