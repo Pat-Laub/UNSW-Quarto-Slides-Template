@@ -1,7 +1,8 @@
 /*-- scss:defaults --*/
 
 // unsw-theme.scss after dark, in the same charcoal as unsw-web-dark.scss. List
-// this file straight after unsw-theme.scss, so that these colours win.
+// this file straight after unsw-theme.scss, so that these colours win, and use
+// unsw-logo-dark.png, whose words are light.
 
 $body-bg: #2c3030;
 $body-color: #e4e2d9;
@@ -41,10 +42,7 @@ $mermaid-fg-color--lightest: $text-muted;
 
 // The pentagon as an outline: light words cannot be read on solid yellow.
 $stage-artwork-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='none' stroke='%23f2d21f' stroke-width='8' stroke-linejoin='round'/%3E%3C/svg%3E");
-// A yellow edge, and a yellow square under the logo, whose words are black.
-$stage-rail-background:
-  linear-gradient($unsw-yellow, $unsw-yellow) 0 100% / 100% 84px no-repeat,
-  linear-gradient(90deg, $unsw-yellow 4px, $surface 4px);
+$stage-rail-background: linear-gradient(90deg, $unsw-yellow 4px, $surface 4px);
 $stage-overview-bg: #1f2222;
 
 $ink-accent: #4f82cc;
