@@ -1,0 +1,66 @@
+/*-- scss:defaults --*/
+
+// unsw-theme.scss after dark. List this file after it, so that these colours win.
+
+$body-bg: #14181b;
+$body-color: #e6e6e1;
+$link-color: #ff8a63;
+$mainColor: #e6e6e1;
+$headingColor: #f2f2ec;
+
+// The rail keeps a recognisable UNSW yellow: it is thin and carries no text.
+$unsw-yellow: #c9ac00;
+
+// The pentagon does carry the title, and the title text is light on this deck,
+// so the artwork is a deep gold instead -- same shape, low enough luminance
+// that the same light ink reads over it and over the page behind it.
+$unsw-polygon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080'%3E%3Cpolygon points='192,756 1344,54 1824,432 1536,864 576,1026' fill='%23473c00'/%3E%3C/svg%3E";
+
+$stage-overview-bg: #22272b;
+
+/*-- scss:rules --*/
+
+// Reveal ships a light `body.quarto-light` background behind the stage; paint
+// the whole page so the letterboxing around the 16:9 stage is dark too.
+html, body, body.quarto-light { background: #0b0e10; }
+
+// The logo still sits on the yellow rail, so it is left exactly as it is.
+
+// The annotate extension's drawing panel.
+:root {
+  --ink-panel-bg: #2c2c2e;
+  --ink-panel-fg: #f2f2f2;
+  --ink-panel-title: rgba(255, 255, 255, 0.8);
+  --ink-panel-muted: rgba(255, 255, 255, 0.5);
+  --ink-panel-rule: rgba(255, 255, 255, 0.15);
+  --ink-panel-hover: rgba(255, 255, 255, 0.1);
+  --ink-swatch-ring: 0 0 0 3px rgba(255, 255, 255, 0.25);
+}
+
+// Ink is stored in its light colours; inverting it only changes how it looks.
+.ink-layer, .ink-overview-layer, .ink-print {
+  &:not([class*="highlighter"]) { filter: invert(1) hue-rotate(180deg); }
+}
+html .deck-stage .ink-layer.ink-highlighter,
+html .deck-stage .ink-print.ink-highlighter { mix-blend-mode: screen; }
+
+// Code blocks and inline code.
+.reveal pre, .reveal pre code, .reveal code {
+  background-color: #1d2225;
+  color: #e6e6e1;
+}
+.reveal pre { border-color: rgba(255, 255, 255, 0.12); }
+
+// Plot/figure outputs are usually white-background PNGs from matplotlib; a
+// gentle plate keeps them from glaring while staying honest about the colours.
+.reveal .cell-output-display img { background: #ffffff; border-radius: 4px; }
+
+.reveal blockquote {
+  background: rgba(255, 255, 255, 0.05);
+  border-left-color: #c9ac00;
+}
+
+.reveal table th, .reveal table td { border-bottom-color: rgba(230, 230, 225, 0.3); }
+
+// Progress bar / controls pick up $link-color already; the slide number does not.
+.reveal .slide-number { color: #e6e6e1; background: transparent; }
