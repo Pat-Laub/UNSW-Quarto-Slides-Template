@@ -21,7 +21,7 @@ Then render the slides with `quarto render`, or use the Render button in RStudio
 ## Dark slides
 
 [template-dark.html](https://pat-laub.github.io/UNSW-Quarto-Slides-Template/template-dark.html) is the same deck in dark colours.
-For your own, add `- unsw-theme/unsw-theme-dark.scss` to the front matter, straight after `unsw-theme.scss`.
+For your own, add `- unsw-theme/unsw-theme-dark.scss` to the front matter, straight after `unsw-theme.scss`, and change the logo to `unsw-theme/unsw-logo-dark.png`.
 
 ## PDF slides
 

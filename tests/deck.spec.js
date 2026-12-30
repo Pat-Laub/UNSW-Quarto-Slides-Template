@@ -90,9 +90,10 @@ test('the dark deck loads cleanly, in dark colours', async ({ page }) => {
   await expect(page.locator('[data-deck-stage]')).toHaveCSS('background-color', 'rgb(44, 48, 48)');
 });
 
-test('the dark deck differs from the light one only in its title and theme', () => {
+test('the dark deck differs from the light one only in its title, logo and theme', () => {
   const light = fs.readFileSync('template.qmd', 'utf8')
     .replace('title: UNSW Slides Template\n', 'title: UNSW Slides Template (Dark)\n')
+    .replace('unsw-logo.png', 'unsw-logo-dark.png')
     .replace('unsw-theme.scss\n      -', 'unsw-theme.scss\n      - unsw-theme/unsw-theme-dark.scss\n      -');
   expect(fs.readFileSync('template-dark.qmd', 'utf8')).toBe(light);
 });

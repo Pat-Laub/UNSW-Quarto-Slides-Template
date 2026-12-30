@@ -31,7 +31,7 @@ format:
     controls-back-arrows: visible
     # No blackout on V, B or . -- too easy to bump.
     pause: false
-    logo: unsw-theme/unsw-logo.png
+    logo: unsw-theme/unsw-logo-dark.png
     slide-number: c/t
     strip-comments: true
     html-math-method:
